@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>두더지 잡기 게임 🐹</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: "Comic Sans MS", Arial, sans-serif;
+      background: #fff3cd;
+    }
+
+    h1 {
+      font-size: 40px;
+      color: #ff6f00;
+    }
+
+    #score {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .game {
+      display: grid;
+      grid-template-columns: repeat(3, 120px);
+      grid-gap: 15px;
+      justify-content: center;
+    }
+
+    .hole {
+      width: 120px;
+      height: 120px;
+      background: #795548;
+      border-radius: 50%;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .mole {
+      width: 90px;
+      height: 90px;
+      background: pink;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 0;
+      left: 15px;
+      display: none;
+      font-size: 50px;
+      line-height: 90px;
+    }
+
+    .hole.active .mole {
+      display: block;
+    }
+
+    button {
+      margin-top: 20px;
+      font-size: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #4caf50;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>두더지 잡기 게임 🐹💥</h1>
+  <div id="score">점수 : 0</div>
+
+  <div class="game">
+    <div class="hole"><div class="mole">😜</div></div>
+    <div class="hole"><div class="mole">😝</div></div>
+    <div class="hole"><div class="mole">😆</div></div>
+    <div class="hole"><div class="mole">😛</div></div>
+    <div class="hole"><div class="mole">🤪</div></div>
+    <div class="hole"><div class="mole">😎</div></div>
+    <div class="hole"><div class="mole">😜</div></div>
+    <div class="hole"><div class="mole">😝</div></div>
+    <div class="hole"><div class="mole">😆</div></div>
+  </div>
+
+  <button onclick="startGame()">게임 시작!</button>
+
+  <script>
+    const holes = document.querySelectorAll('.hole');
+    const scoreBoard = document.getElementById('score');
+    let score = 0;
+    let gameTimer;
+
+    // 랜덤으로 두더지 등장
+    function showMole() {
+      holes.forEach(hole => hole.classList.remove('active'));
+      const randomHole = holes[Math.floor(Math.random() * holes.length)];
+      randomHole.classList.add('active');
+    }
+
+    // 두더지 클릭했을 때
+    holes.forEach(hole => {
+      hole.addEventListener('click', () => {
+        if (hole.classList.contains('active')) {
+          score++;
+          scoreBoard.textContent = "점수 : " + score;
+          hole.classList.remove('active');
+        }
+      });
+    });
+
+    // 게임 시작
+    function startGame() {
+      score = 0;
+      scoreBoard.textContent = "점수 : 0";
+      clearInterval(gameTimer);
+      gameTimer = setInterval(showMole, 800);
+
+      // 15초 뒤 게임 종료
+      setTimeout(() => {
+        clearInterval(gameTimer);
+        alert("게임 끝! 🎉 점수는 " + score + "점!");
+      }, 15000);
+    }
+  </script>
+
+</body>
+</html>
